@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yılbaşı dileğin</title>
+<meta name="claude:search" content="Yılbaşı dilek sayfası: her açılışta 50 dilek arasından rastgele bir yeni yıl dileği gösterir. Ziyaretçi süs topuna dokunarak başka bir dilek çekebilir. Koyu çam yeşili zemin, kar taneleri ve kırmızı bir süs topuyla şenlikli bir kart gibi görünür. Şans kurabiyesi veya dilek kartı benzeri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0e3b2c;--ink:#fdf8ef;--red:#e23b3b;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 30%,#18573f,var(--bg) 70%);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;text-align:center}
+main{position:relative;z-index:2;width:min(560px,100%);padding:24px 20px;display:grid;gap:18px;justify-items:center}
+h1{font:400 clamp(32px,8vw,48px)/1.05 Caprasimo,Georgia,serif;margin:0}
+#top{width:min(220px,55vw);cursor:pointer;border:0;background:none;padding:0;transition:transform .3s}
+#top:hover{transform:rotate(-4deg)}
+#top:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:50%}
+#wish{font-size:clamp(20px,5vw,26px);font-weight:700;margin:0;min-height:5.2em;display:grid;place-items:center;padding:0 8px}
+#wish.in{animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+button.next{font:700 17px Nunito,sans-serif;color:#fff;background:var(--red);border:0;border-radius:999px;padding:14px 28px;min-height:48px;cursor:pointer;box-shadow:0 6px 0 #9e1f1f}
+button.next:active{transform:translateY(3px);box-shadow:0 3px 0 #9e1f1f}
+button.next:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+p.yr{margin:0;opacity:.75;font-size:15px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}#wish.in{animation:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+  <h1>Yeni yıl dileğin</h1>
+  <button id="top" aria-label="Başka dilek çek">
+    <svg viewBox="0 0 200 220" role="img" aria-hidden="true">
+      <path d="M100 8v24" stroke="#f2c14e" stroke-width="4"/>
+      <rect x="84" y="28" width="32" height="20" rx="4" fill="#f2c14e"/>
+      <circle cx="100" cy="128" r="84" fill="#e23b3b"/>
+      <path d="M22 110q78 30 156 0M18 140q82 30 164 0" stroke="#fdf8ef" stroke-width="7" fill="none" opacity=".9"/>
+      <circle cx="62" cy="90" r="16" fill="#fff" opacity=".35"/>
+      <g fill="#f2c14e"><circle cx="60" cy="168" r="6"/><circle cx="100" cy="176" r="6"/><circle cx="140" cy="168" r="6"/></g>
+    </svg>
+  </button>
+  <p id="wish" aria-live="polite"></p>
+  <button class="next" id="next">Başka dilek çek</button>
+  <p class="yr">Mutlu yıllar! 2027</p>
+</main>
+<script>
+{
+const W=[
+"Yeni yılda sağlığın hep yerinde, gülüşün hiç eksik olmasın.",
+"2027'de kalbinden geçen ne varsa bir bir gerçek olsun.",
+"Bu yıl cüzdanın kalın, dertlerin ince olsun.",
+"Sevdiklerinle geçen her an çoğalsın, yalnızlık uğramasın.",
+"Yeni yılda Wi-Fi'ın hep tam çeksin, şarjın hiç bitmesin.",
+"Umduğun kapılar açılsın, açılmayanlar zaten senlik değilmiş.",
+"Bu yıl aldığın her karar seni biraz daha mutlu etsin.",
+"Diyete pazartesi başlamak zorunda kalmadığın bir yıl olsun.",
+"Evinden huzur, sofrandan bereket eksik olmasın.",
+"Yeni yılda seni yoran ne varsa eski yılda kalsın.",
+"Bu yıl çok gül, az üzül, bol bol dinlen.",
+"Hayallerin büyük, yolların açık olsun.",
+"2027'de alarm çalmadan uyandığın günler çok olsun.",
+"Kalbin hafif, aklın berrak, yüzün hep güler olsun.",
+"Yeni yıl sana sürprizler getirsin, hepsi de güzel olsun.",
+"Bu yıl kendine ayırdığın zaman çoğalsın.",
+"Sevdiğin şarkılar gibi geçsin yeni yılın: hep tekrar dinlemek isteyeceğin.",
+"Bu yıl kargon hep erken, kuyrukların hep kısa olsun.",
+"İçindeki çocuğu hiç kaybetmediğin bir yıl olsun.",
+"Yeni yılda emeğinin karşılığını fazlasıyla al.",
+"Seni gerçekten seven insanlar hep yanında olsun.",
+"2027 sana cesaret versin; korktuğun şeyleri bir bir dene.",
+"Bu yıl buzdolabını her açtığında sevdiğin bir şey bulasın.",
+"Gönlünden geçen yolculuklara çıktığın bir yıl olsun.",
+"Yeni yılın da çay gibi olsun: sıcak, demli ve paylaşılan.",
+"Bu yıl her sabah biraz daha umutlu uyan.",
+"Sağlık, huzur, bolluk; geri kalanı zaten gelir.",
+"Yeni yılda sınavların kolay, notların yüksek olsun.",
+"2027'de 'keşke' değil 'iyi ki' dediğin anlar biriksin.",
+"Bu yıl kimse sana spoiler vermesin.",
+"Yorulduğunda omzunu yaslayacak biri hep olsun.",
+"Yeni yıl, sende iyi olan her şeyi büyütsün.",
+"Bu yıl zamanında yatıp zamanında kalkmayı başar (belki).",
+"Gülümsemen bulaşıcı olsun, etrafına neşe saç.",
+"Yeni yılda kendine iyi davranmayı unutma.",
+"Bu yıl kahven hep sıcak, sohbetlerin hep tatlı olsun.",
+"2027 senin yılın olsun; sahne senin, ışıklar sende.",
+"Ailene sağlık, sana sabır, evine neşe dolsun.",
+"Bu yıl bütün kırmızı ışıklar sana yeşil yansın.",
+"Yeni yılda yeni bir şey öğren, yeni bir yere git, yeni biriyle tanış.",
+"Bu yıl dertlerin kar gibi erisin, sevinçlerin kar gibi yağsın.",
+"Kalbinin sesini dinlediğin, pişman olmadığın bir yıl olsun.",
+"Yeni yılda telefonun değil, sevdiklerin seni meşgul etsin.",
+"2027'de bütün şifrelerini ilk denemede hatırla.",
+"Bu yıl umduğundan da güzel geçsin, kendine bile şaşır.",
+"Yeni yılda kimseye kırılmadığın, kimseyi kırmadığın günler olsun.",
+"Bu yıl bolca güneş, bolca kahkaha, bolca dostluk.",
+"Hayat sana bu yıl hep güzel yüzünü göstersin.",
+"Yeni yılda yemeklerin hiç yanmasın, tatlıların hep kabarsın.",
+"Mutlu, sağlıklı ve bol şanslı bir 2027 dilerim!"
+];
+const el=document.getElementById('wish');
+let last=-1;
+const pick=()=>{let i;do{i=Math.floor(Math.random()*W.length)}while(i===last&&W.length>1);last=i;el.classList.remove('in');void el.offsetWidth;el.textContent=W[i];el.classList.add('in')};
+document.getElementById('next').addEventListener('click',pick);
+document.getElementById('top').addEventListener('click',pick);
+pick();
+const s=document.getElementById('snow');
+s.innerHTML=Array.from({length:40},()=>{const sz=3+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*14}s"></i>`}).join('');
+}
+</script>
+</body>
+</html>
